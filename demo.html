@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khang Post Assistant - Demo</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:24px auto;padding:16px;line-height:1.5}button{background:#fe2c55;color:#fff;border:0;padding:14px 20px;border-radius:8px;font-size:16px;width:100%;margin:10px 0}button:disabled{background:#bbb}input,textarea,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}video{width:100%;max-height:420px;background:#000}.box{border:1px solid #ddd;border-radius:12px;padding:16px;margin:16px 0}.ok{color:green;font-weight:bold}</style></head>
+<body>
+<h1>Khang Post Assistant</h1>
+<p>Demo flow for TikTok Login Kit and Content Posting API.</p>
+
+<div class="box"><h2>1. Connect with TikTok</h2>
+<p>Login Kit scope: user.info.basic</p>
+<button id="connect" onclick="connected()">Connect with TikTok</button>
+<p id="account"></p></div>
+
+<div class="box"><h2>2. Select your video</h2>
+<p>Content Posting API scope: video.upload</p>
+<input type="file" id="file" accept="video/*" disabled onchange="picked()">
+<video id="preview" controls style="display:none"></video>
+<p id="filename"></p></div>
+
+<div class="box"><h2>3. Review caption and privacy</h2>
+<textarea id="caption" rows="3" disabled>My new TikTok video #creator</textarea>
+<select id="privacy" disabled><option>Public</option><option>Friends</option><option>Private</option></select></div>
+
+<div class="box"><h2>4. Publish to TikTok</h2>
+<p>Direct Post scope: video.publish</p>
+<button id="publish" disabled onclick="published()">Publish to TikTok</button>
+<p id="result"></p></div>
+
+<p><a href="terms.html">Terms of Service</a> | <a href="privacy.html">Privacy Policy</a></p>
+<script>
+function connected(){document.getElementById('account').innerHTML='<span class="ok">Connected account: @cuc.sng583</span>';document.getElementById('file').disabled=false;document.getElementById('connect').disabled=true;}
+function picked(){var f=document.getElementById('file').files[0];if(!f)return;var v=document.getElementById('preview');v.src=URL.createObjectURL(f);v.style.display='block';document.getElementById('filename').textContent='Selected: '+f.name;document.getElementById('caption').disabled=false;document.getElementById('privacy').disabled=false;document.getElementById('publish').disabled=false;}
+function published(){document.getElementById('result').innerHTML='<span class="ok">Video uploaded and publish request sent to TikTok.</span>';document.getElementById('publish').disabled=true;}
+</script></body></html>
