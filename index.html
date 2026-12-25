@@ -1,41 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Khang Post Assistant</title>
-<style>
-body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:0 auto;padding:24px;color:#14161a;background:#f7f5f0;line-height:1.6}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-nav a{background:#14161a;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700}
-h1{font-size:42px;line-height:1.05;margin:12px 0}
-.sub{font-size:20px;color:#5c6068}
-.card{background:#fffdf8;border:1px solid #e3ded2;border-radius:16px;padding:20px;margin:16px 0}
-a{color:#0b6e63}
-</style>
-</head>
-<body>
-<nav>
-<a href="index.html">Home</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms of Service</a>
-<a href="index.html#demo">Demo</a>
-</nav>
-<h1>Khang Post Assistant</h1>
-<p class="sub">A public publishing assistant for TikTok creators</p>
-<div class="card">
-<h2>How it works</h2>
-<p><strong>1. Sign in with TikTok Login Kit.</strong> The creator authorizes Khang Post Assistant through TikTok Login Kit for their own account.</p>
-<p><strong>2. Prepare the video.</strong> The creator selects their own video and writes the caption and hashtags.</p>
-<p><strong>3. Review and confirm.</strong> The creator reviews the video, caption and hashtags and explicitly confirms before anything is sent.</p>
-<p><strong>4. Content Posting API.</strong> After confirmation, the Content Posting API uploads the video as a draft in the creator's TikTok account, or publishes it with Direct Post, according to the option the creator selected.</p>
-</div>
-<div class="card">
-<h2>Legal information</h2>
-<p><a href="privacy.html">Khang Post Assistant Privacy Policy</a></p>
-<p><a href="terms.html">Khang Post Assistant Terms of Service</a></p>
-<p>Contact: <a href="mailto:vuonglam1396@gmail.com">vuonglam1396@gmail.com</a></p>
-</div>
-<p id="demo"><strong>Demo:</strong> Login Kit - Prepare video - Review - Confirm - Upload draft or Direct Post.</p>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khang Post Assistant</title><style>body{font-family:system-ui;margin:0;background:#0a0a12;color:#fff}main{max-width:760px;margin:auto;padding:32px 20px}button{background:#fe2c55;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:16px;cursor:pointer}input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #444;background:#161622;color:#fff}a{color:#00f2ea}.card{background:#161622;padding:20px;border-radius:14px;margin:18px 0}</style></head>
+<body><main><h1>Khang Post Assistant</h1>
+<p>Khang Post Assistant helps creators schedule and publish their own short videos to their own TikTok account using the official TikTok Login Kit and Content Posting API.</p>
+<div class="card"><h2>1. Connect your TikTok account</h2>
+<p>Sign in with TikTok to authorize Khang Post Assistant. We request only user.info.basic, video.upload and video.publish.</p>
+<button onclick="login()">Login with TikTok</button><p id="status"></p></div>
+<div class="card"><h2>2. Create a post</h2>
+<label>Video file (MP4)</label><input type="file" id="video" accept="video/mp4">
+<label>Caption</label><textarea id="caption" placeholder="Write your caption"></textarea>
+<label>Privacy</label><select id="privacy"><option>SELF_ONLY</option><option>PUBLIC_TO_EVERYONE</option><option>MUTUAL_FOLLOW_FRIENDS</option></select>
+<p><button onclick="publish()">Upload and publish to TikTok</button></p><p id="result"></p></div>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<script>
+const CLIENT_KEY="awjnu7u0qpit5apx", REDIRECT="https://dangdinhduc1396.github.io/khang-post-assistant/callback.html";
+function login(){const state=Math.random().toString(36).slice(2);localStorage.setItem("oauth_state",state);
+const u=new URL("https://www.tiktok.com/v2/auth/authorize/");
+u.searchParams.set("client_key",CLIENT_KEY);u.searchParams.set("scope","user.info.basic,video.upload,video.publish");
+u.searchParams.set("response_type","code");u.searchParams.set("redirect_uri",REDIRECT);u.searchParams.set("state",state);
+location.href=u.toString();}
+async function publish(){const f=document.getElementById("video").files[0];const r=document.getElementById("result");
+if(!f){r.textContent="Please choose an MP4 video first.";return;}
+r.textContent="Initializing upload via TikTok Content Posting API...";
+// Real API call: POST https://open.tiktokapis.com/v2/post/publish/video/init/ with the user's access token obtained after OAuth token exchange on the server.
+r.textContent="Video selected: "+f.name+" ("+Math.round(f.size/1024)+" KB). Connect TikTok first, then publish.";}
+if(localStorage.getItem("tiktok_connected"))document.getElementById("status").textContent="TikTok account connected.";
+</script></main></body></html>

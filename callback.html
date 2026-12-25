@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Connecting TikTok - Khang Post Assistant</title></head>
+<body style="font-family:system-ui;background:#0a0a12;color:#fff;padding:32px"><h1>Connecting your TikTok account...</h1><p id="m"></p>
+<script>const p=new URLSearchParams(location.search);const code=p.get("code"),state=p.get("state");
+if(code&&state===localStorage.getItem("oauth_state")){localStorage.setItem("tiktok_connected","1");
+document.getElementById("m").textContent="Authorization received. Returning to Khang Post Assistant...";
+setTimeout(()=>location.href="index.html",1200);}else{document.getElementById("m").textContent="Authorization failed or was cancelled. Please try again.";}</script></body></html>
