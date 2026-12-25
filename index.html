@@ -2,16 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Khang Post Assistant</title>
-<style>body{font-family:Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.6;color:#111}h1{font-size:32px}a{color:#d90452}</style>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:900px;margin:0 auto;padding:24px;color:#14161a;background:#f7f5f0;line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+nav a{background:#14161a;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+h1{font-size:42px;line-height:1.05;margin:12px 0}
+.sub{font-size:20px;color:#5c6068}
+.card{background:#fffdf8;border:1px solid #e3ded2;border-radius:16px;padding:20px;margin:16px 0}
+a{color:#0b6e63}
+</style>
 </head>
 <body>
+<nav>
+<a href="index.html">Home</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms of Service</a>
+<a href="index.html#demo">Demo</a>
+</nav>
 <h1>Khang Post Assistant</h1>
-<p>Khang Post Assistant is a personal tool that helps creator Dang Dinh Duc prepare and publish his own TikTok videos after authorization.</p>
-<p>Login Kit is used so the account owner can sign in with TikTok and grant permission. The Content Posting API is used to upload and publish the owner's own videos after authorization.</p>
-<p>This app is only used for the owner's account. It does not post for other users and does not post without permission.</p>
-<p><a href="terms.html">Terms of Service</a> | <a href="privacy.html">Privacy Policy</a></p>
-<p>Contact: vuonglam1396@gmail.com</p>
+<p class="sub">A public publishing assistant for TikTok creators</p>
+<div class="card">
+<h2>How it works</h2>
+<p><strong>1. Sign in with TikTok Login Kit.</strong> The creator authorizes Khang Post Assistant through TikTok Login Kit for their own account.</p>
+<p><strong>2. Prepare the video.</strong> The creator selects their own video and writes the caption and hashtags.</p>
+<p><strong>3. Review and confirm.</strong> The creator reviews the video, caption and hashtags and explicitly confirms before anything is sent.</p>
+<p><strong>4. Content Posting API.</strong> After confirmation, the Content Posting API uploads the video as a draft in the creator's TikTok account, or publishes it with Direct Post, according to the option the creator selected.</p>
+</div>
+<div class="card">
+<h2>Legal information</h2>
+<p><a href="privacy.html">Khang Post Assistant Privacy Policy</a></p>
+<p><a href="terms.html">Khang Post Assistant Terms of Service</a></p>
+<p>Contact: <a href="mailto:vuonglam1396@gmail.com">vuonglam1396@gmail.com</a></p>
+</div>
+<p id="demo"><strong>Demo:</strong> Login Kit - Prepare video - Review - Confirm - Upload draft or Direct Post.</p>
 </body>
 </html>
