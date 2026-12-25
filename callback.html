@@ -1,6 +1,18 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok Login Callback</title><style>body{font-family:Arial,sans-serif;background:#0b0b12;color:#fff;max-width:760px;margin:0 auto;padding:28px 20px;line-height:1.55}.card{background:#171724;border-radius:18px;padding:24px;margin:22px 0}button{background:#fe2c55;color:#fff;border:0;padding:15px 24px;border-radius:10px;font-size:17px;font-weight:700}input,textarea,select{width:100%;padding:13px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;border:1px solid #444;background:#fff;color:#111}#status{font-weight:700;color:#25f4ee}a{color:#25f4ee}</style></head><body><h1>TikTok authorization</h1><p id="msg">Checking authorization...</p><script>
-const p=new URLSearchParams(location.search),code=p.get("code"),error=p.get("error");
-if(error)document.getElementById("msg").textContent="TikTok login was not completed: "+error;
-else if(code){localStorage.setItem("tiktok_auth_code",code);document.getElementById("msg").textContent="Connected to TikTok successfully. Returning...";setTimeout(()=>location.href="./?connected=1",1200);}
-else document.getElementById("msg").textContent="No authorization code received. Please try again.";
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok Login Callback</title>
+<style>body{font-family:Arial,sans-serif;background:#0f0f12;color:#fff;max-width:760px;margin:40px auto;padding:24px;line-height:1.6}a{color:#7dd3fc}</style></head><body>
+<h1>TikTok authorization</h1><p id="msg">Connecting to TikTok...</p><p><a href="./">Back to Khang Post Assistant</a></p>
+<script>
+(async()=>{
+ const p=new URLSearchParams(location.search);const code=p.get("code");const state=p.get("state");
+ if(p.get("error")){document.getElementById("msg").textContent="TikTok login was not completed.";return;}
+ if(!code){document.getElementById("msg").textContent="No authorization code received.";return;}
+ if(state!==sessionStorage.getItem("tiktok_oauth_state")){document.getElementById("msg").textContent="Login state mismatch. Please try again.";return;}
+ try{const r=await fetch("https://khang-post-assistant-api.vuonglam1396.workers.dev/exchange",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});
+  const d=await r.json();
+  if(!d.access_token){document.getElementById("msg").textContent="Connection failed: "+JSON.stringify(d);return;}
+  sessionStorage.setItem("tiktok_access_token",d.access_token);
+  document.getElementById("msg").textContent="Connected to TikTok successfully. Returning...";
+  setTimeout(()=>location.href="./?v=5",1200);
+ }catch(e){document.getElementById("msg").textContent="Connection failed: "+e;}
+})();
 </script></body></html>
