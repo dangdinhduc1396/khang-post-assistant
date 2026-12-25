@@ -1,27 +1,45 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khang Post Assistant</title><style>body{font-family:system-ui;margin:0;background:#0a0a12;color:#fff}main{max-width:760px;margin:auto;padding:32px 20px}button{background:#fe2c55;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:16px;cursor:pointer}input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #444;background:#161622;color:#fff}a{color:#00f2ea}.card{background:#161622;padding:20px;border-radius:14px;margin:18px 0}</style></head>
-<body><main><h1>Khang Post Assistant</h1>
-<p>Khang Post Assistant helps creators schedule and publish their own short videos to their own TikTok account using the official TikTok Login Kit and Content Posting API.</p>
-<div class="card"><h2>1. Connect your TikTok account</h2>
-<p>Sign in with TikTok to authorize Khang Post Assistant. We request only user.info.basic, video.upload and video.publish.</p>
-<button onclick="login()">Login with TikTok</button><p id="status"></p></div>
-<div class="card"><h2>2. Create a post</h2>
-<label>Video file (MP4)</label><input type="file" id="video" accept="video/mp4">
-<label>Caption</label><textarea id="caption" placeholder="Write your caption"></textarea>
-<label>Privacy</label><select id="privacy"><option>SELF_ONLY</option><option>PUBLIC_TO_EVERYONE</option><option>MUTUAL_FOLLOW_FRIENDS</option></select>
-<p><button onclick="publish()">Upload and publish to TikTok</button></p><p id="result"></p></div>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khang Post Assistant</title>
+<style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:24px;line-height:1.6;color:#111}button{background:#000;color:#fff;border:0;padding:14px 22px;border-radius:8px;font-size:16px;cursor:pointer}input,textarea,select{width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box} .card{border:1px solid #ddd;border-radius:12px;padding:20px;margin-top:20px}</style></head>
+<body>
+<h1>Khang Post Assistant</h1>
+<p>Khang Post Assistant helps creators prepare captions and publish their own videos to TikTok.</p>
+<button id="loginBtn">Login with TikTok</button>
+<p id="status"></p>
+<div class="card">
+<h2>Prepare your video</h2>
+<label>Video file (MP4)</label><input type="file" id="videoFile" accept="video/mp4">
+<label>Caption</label><textarea id="caption" rows="4" placeholder="Write your caption"></textarea>
+<label>Privacy</label><select id="privacy"><option value="SELF_ONLY">SELF_ONLY (private, for testing)</option><option value="PUBLIC_TO_EVERYONE">PUBLIC_TO_EVERYONE</option></select>
+<button id="publishBtn">Upload / Publish to TikTok</button>
+<p id="publishStatus"></p>
+</div>
+<p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
 <script>
-const CLIENT_KEY="awjnu7u0qpit5apx", REDIRECT="https://dangdinhduc1396.github.io/khang-post-assistant/callback.html";
-function login(){const state=Math.random().toString(36).slice(2);localStorage.setItem("oauth_state",state);
-const u=new URL("https://www.tiktok.com/v2/auth/authorize/");
-u.searchParams.set("client_key",CLIENT_KEY);u.searchParams.set("scope","user.info.basic,video.upload,video.publish");
-u.searchParams.set("response_type","code");u.searchParams.set("redirect_uri",REDIRECT);u.searchParams.set("state",state);
-location.href=u.toString();}
-async function publish(){const f=document.getElementById("video").files[0];const r=document.getElementById("result");
-if(!f){r.textContent="Please choose an MP4 video first.";return;}
-r.textContent="Initializing upload via TikTok Content Posting API...";
-// Real API call: POST https://open.tiktokapis.com/v2/post/publish/video/init/ with the user's access token obtained after OAuth token exchange on the server.
-r.textContent="Video selected: "+f.name+" ("+Math.round(f.size/1024)+" KB). Connect TikTok first, then publish.";}
-if(localStorage.getItem("tiktok_connected"))document.getElementById("status").textContent="TikTok account connected.";
-</script></main></body></html>
+const CLIENT_KEY="sbaww4sn3j9rro2nn7";
+const REDIRECT_URI="https://dangdinhduc1396.github.io/khang-post-assistant/callback.html";
+function randomState(){const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");}
+document.getElementById("loginBtn").onclick=()=>{
+  const state=randomState();
+  sessionStorage.setItem("tiktok_oauth_state",state);
+  const params=new URLSearchParams({
+    client_key:CLIENT_KEY,
+    scope:"user.info.basic,video.upload,video.publish",
+    response_type:"code",
+    redirect_uri:REDIRECT_URI,
+    state:state
+  });
+  window.location.href="https://www.tiktok.com/v2/auth/authorize/?"+params.toString();
+};
+if(sessionStorage.getItem("tiktok_auth_code")){
+  document.getElementById("status").textContent="TikTok authorization received. You can prepare your video below.";
+}
+document.getElementById("publishBtn").onclick=()=>{
+  const f=document.getElementById("videoFile").files[0];
+  const s=document.getElementById("publishStatus");
+  if(!sessionStorage.getItem("tiktok_auth_code")){s.textContent="Please Login with TikTok first.";return;}
+  if(!f){s.textContent="Please choose an MP4 video first.";return;}
+  s.textContent="Video ready: "+f.name+" | Privacy: "+document.getElementById("privacy").value;
+};
+</script></body></html>

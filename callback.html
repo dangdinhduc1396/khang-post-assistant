@@ -1,6 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Connecting TikTok - Khang Post Assistant</title></head>
-<body style="font-family:system-ui;background:#0a0a12;color:#fff;padding:32px"><h1>Connecting your TikTok account...</h1><p id="m"></p>
-<script>const p=new URLSearchParams(location.search);const code=p.get("code"),state=p.get("state");
-if(code&&state===localStorage.getItem("oauth_state")){localStorage.setItem("tiktok_connected","1");
-document.getElementById("m").textContent="Authorization received. Returning to Khang Post Assistant...";
-setTimeout(()=>location.href="index.html",1200);}else{document.getElementById("m").textContent="Authorization failed or was cancelled. Please try again.";}</script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Login Callback - Khang Post Assistant</title>
+<style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:24px;line-height:1.6}</style></head>
+<body><h1>TikTok authorization</h1><p id="msg">Checking authorization...</p>
+<p><a href="./">Back to Khang Post Assistant</a></p>
+<script>
+const p=new URLSearchParams(window.location.search);
+const code=p.get("code"), state=p.get("state"), error=p.get("error");
+const saved=sessionStorage.getItem("tiktok_oauth_state");
+if(error){document.getElementById("msg").textContent="TikTok login was not completed: "+error;}
+else if(code && state && saved && state===saved){
+  sessionStorage.setItem("tiktok_auth_code",code);
+  document.getElementById("msg").textContent="Login with TikTok successful. Authorization code received. Returning to Khang Post Assistant...";
+  setTimeout(()=>{window.location.href="./";},1500);
+}else if(code){
+  sessionStorage.setItem("tiktok_auth_code",code);
+  document.getElementById("msg").textContent="Login with TikTok successful. Authorization code received.";
+}else{
+  document.getElementById("msg").textContent="No authorization code received. Please try Login with TikTok again.";
+}
+</script></body></html>
